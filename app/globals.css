@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --bg:#0b0b0b; --card:#121212; --neon:#b2ff00; --muted:#a1a1aa; --text:#eaeaea; }
+html, body { @apply bg-[var(--bg)] text-[var(--text)] antialiased; }
+.container { @apply max-w-[1120px] mx-auto px-4; }
+
+.btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition; border-color: var(--neon); color: var(--neon); }
+.btn-outline:hover { @apply bg-[var(--neon)] text-black; }
+
+.badge { @apply inline-flex items-center gap-2 rounded-full bg-zinc-900/90 px-2 py-1 text-[11px] text-zinc-300 ring-1 ring-zinc-700; }
+.badge::before { content: ""; @apply inline-block h-2 w-2 rounded-full; background: var(--neon); }
+
+.card { @apply rounded-2xl bg-[var(--card)] p-6 shadow-soft; }
+.thumb { @apply w-full rounded-xl; aspect-ratio: 389/219; object-fit: cover; }
+.title { @apply text-sm font-extrabold text-zinc-200 mt-4; }
+.subtitle { @apply text-sm text-zinc-400 mt-1; }
+.price { @apply text-base font-extrabold mt-3; }
+.per { @apply text-xs text-zinc-500; }
+.btn-ml { @apply inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold transition; background: #ffe600; color: black; }
+.btn-ml:hover { filter: brightness(.95); }
+.grid3 { @apply grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4; }
+
+/* Modal gallery */
+.modal-backdrop { @apply fixed inset-0 z-50 bg-black/80 hidden items-center justify-center; }
+.modal-backdrop[data-open="true"] { display: flex; }
+.modal { @apply relative w-[90vw] max-w-3xl rounded-2xl bg-black ring-1 ring-zinc-800 p-4; }
+.modal img { @apply w-full h-auto rounded-lg; }
+.modal-close, .modal-prev, .modal-next { @apply absolute top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/20 text-white rounded-full w-9 h-9 flex items-center justify-center; }
+.modal-close { @apply top-3 right-3 translate-y-0; }
+.modal-prev { @apply left-3; }
+.modal-next { @apply right-3; }
+
+/* Filter pills */
+.pills { @apply flex flex-wrap gap-2; }
+.pill { @apply rounded-full border px-3 py-1 text-sm transition; border-color: #333; color: #d4d4d8; }
+.pill[data-active="true"] { border-color: var(--neon); color: var(--neon); }
+
+a.link { @apply text-[var(--neon)] underline underline-offset-4 decoration-transparent hover:decoration-[var(--neon)]; }
